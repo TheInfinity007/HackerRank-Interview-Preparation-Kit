@@ -14,40 +14,36 @@ public class Solution {
          * Write your code here.
          */
         int n = indexes.length; //No of nodes
+        int result[][] = new int[queries.length][n];
         Node head = createBinaryTree(indexes);
-        Arrays.sort(queries);
+        int depth = 1, i = 0;
+
+        // for(int j = 0; j < queries.length; j++){
+            swapAtLevel(head, 1);
+            traverseInorder(result, head);
+
+        // }
+        return indexes;
+
+    }
+
+    static void swapAtLevel(Node head, int depth){
         Queue<Node> q = new LinkedList<Node>();
         Node curr;
-        int depth = 1, i = 0;
-        HashMap<Integer, Integer>map = new HashMap<Integer, Integer>();
-        for(i = 0; i < queries.length; i++){
-            if(!map.containsKey(queries[i])){
-                map.put(queries[i], 1);
-            }else{
-                map.remove(queries[i]);
-            }
-        }
-        System.out.println(map);
-        Integer keys[]  = map.keySet().toArray(new Integer[0]);
-        Arrays.sort(keys);
-        System.out.println("Keys = " + Arrays.toString(keys));
-        
+        int d = 1;
         q.add(head);
         q.add(null);
-        while(i < keys.length && q.size() != 0){
+        while(q.size() != 0){
             curr = q.poll();
             if(curr == null){
-                depth++;
+                d++;
             }
             else{
-                if(depth == queries[i]){
+                if(depth == d){             //Swap nodes
                     Node temp = curr.left;
                     curr.left = curr.right;
                     curr.right = temp;
-                    
-                    if(q.peek() == null){
-                        i++;
-                    }
+                    return;
                 }
                 if(curr.left != null)
                     q.add(curr.left);
@@ -59,8 +55,16 @@ public class Solution {
             }
                 
         }
-        return indexes;
+    }
 
+    static int row = 0;
+    static int col = 0;
+    static void traverseInorder(int arr[][], Node node){
+        if(node != null){
+            traverseInorder(arr, node.left);
+            arr[row][col++] = node.data;
+            traverseInorder(arr, node.right);
+        }
     }
 
     static Node createBinaryTree(int [][] indexes){
