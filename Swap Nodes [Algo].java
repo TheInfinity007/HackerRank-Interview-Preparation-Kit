@@ -14,15 +14,34 @@ public class Solution {
          * Write your code here.
          */
         int n = indexes.length; //No of nodes
-        int result[][] = new int[queries.length][n];
-        Node head = createBinaryTree(indexes);
         int depth = 1, i = 0;
+        // int result[][] = new int[queries.length][n];
+
+        System.out.println("Input Array: ");
+        for(int a[]: indexes){
+            for(int b: a){
+                System.out.print(b + " ");
+            }
+            System.out.println();
+        }
+
+        Node head = createBinaryTree(indexes);
+  
+
+        
+
+
+        printLevelWise(head);
 
         // for(int j = 0; j < queries.length; j++){
-            swapAtLevel(head, 1);
-            traverseInorder(result, head);
-
+        //     swapAtLevel(head, queries[i]);
+        //     traverseInorder(result, head);
+        //     row++;
+        //     col = 0;
         // }
+
+        
+        System.out.println();
         return indexes;
 
     }
@@ -67,27 +86,70 @@ public class Solution {
         }
     }
 
-    static Node createBinaryTree(int [][] indexes){
+    static void printLevelWise(Node root)
+    {
         Queue<Node> q = new LinkedList<Node>();
-        Node head = new Node(1);
+        Node node = null;
+        q.add(root);
+        q.add(node);
+        Node curr = q.poll();
+        while(q.size() != 0)
+        {
+            if(curr == null);   //do nothing
+            else
+            {
+                if(curr.left != null)
+                    q.add(curr.left);           //add its child to queue
+                if(curr.right != null)
+                    q.add(curr.right);
+                
+                if(q.peek() == null){       //if next is null print \n
+                    System.out.println(curr.data);
+                    q.add(null);
+                }      	
+                else
+                    System.out.print(curr.data + " ");      
+            }      
+            curr = q.poll();
+        }
+    }
+
+    static Node createBinaryTree(int [][] indexes){
+        System.out.println("Create Binary Tree function");
+        Queue<Node> q = new LinkedList<Node>();
+        Node head = new Node(1);        //First element will be 1
         Node curr = head;
         int n = indexes.length;
+        System.out.println(n);
+        System.out.println(curr+" "+ curr.data + " " + curr.left);
         int i;
         for(i = 0; i < n; i++){
+            System.out.print("\n " + curr.data  +" "+ curr + " - " + indexes[i][0] + " " + indexes[i][1]);
             if(indexes[i][0] != -1){
                 curr.left = new Node(indexes[i][0]);
+                System.out.println(curr.left);
                 q.add(curr.left);
             }else{
+                System.out.print(" Left node -1 ");
                 curr.left = null;
             }
             if(indexes[i][1] != -1){
                 curr.right = new Node(indexes[i][1]);
                 q.add(curr.right);
             }else{
-                curr.left = null;
+                System.out.print(" right node -1 ");
+                curr.right = null;
+            }
+            System.out.print(" Data " + curr.data + " ");
+            if(curr.left != null){
+                System.out.print(" Left node" + curr.left.data +" "+ curr.left);
+            }
+            if(curr.right != null){
+                System.out.print(" Right node" + curr.right.data +" "+ curr.right);
             }
             curr = q.poll();
         }
+        System.out.println();
         return head;
     }
 
@@ -154,8 +216,9 @@ class Node{
     int data;
     Node left;
     Node right;
-    Node(){};
-    Node(int d){
+    public Node(){};
+    public Node(int d){
+        // System.out.println("new node is created with data " + d);
         data = d;
     }
 }
