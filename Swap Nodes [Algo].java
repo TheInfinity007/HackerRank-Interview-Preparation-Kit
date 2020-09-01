@@ -9,41 +9,39 @@ public class Solution {
     /*
      * Complete the swapNodes function below.
      */
+    static int row = 0;
+    static int col = 0;
     static int[][] swapNodes(int[][] indexes, int[] queries) {
         /*
          * Write your code here.
          */
         int n = indexes.length; //No of nodes
         int depth = 1, i = 0;
-        // int result[][] = new int[queries.length][n];
-
-        System.out.println("Input Array: ");
-        for(int a[]: indexes){
-            for(int b: a){
-                System.out.print(b + " ");
-            }
-            System.out.println();
-        }
+        int result[][] = new int[queries.length][n];
 
         Node head = createBinaryTree(indexes);
-  
 
-        
+        for(int j = 0; j < queries.length; j++){
+            swapAtLevel(head, queries[j]);
+            traverseInorder(result, head);
+            row++;
+            col = 0;
+        }
 
 
-        printLevelWise(head);
-
-        // for(int j = 0; j < queries.length; j++){
-        //     swapAtLevel(head, queries[i]);
-        //     traverseInorder(result, head);
-        //     row++;
-        //     col = 0;
-        // }
-
-        
-        System.out.println();
-        return indexes;
-
+        // System.out.println(head.data);//1
+        // System.out.println(head.left.data);//2
+        // System.out.println(head.right.data);//3
+        // System.out.println(head.left.right.data);//4
+        // System.out.println(head.right.left.data);//5
+        // System.out.println(head.left.right.left.data);//6
+        // System.out.println(head.right.left.left.data);//7
+        // System.out.println(head.left.right.left.right.data);//9
+        // System.out.println(head.right.left.right.data);//8
+        // System.out.println(head.right.left.right.left.data);//10
+        // System.out.println(head.right.left.right.right.data);//11
+       
+        return result;
     }
 
     static void swapAtLevel(Node head, int depth){
@@ -58,11 +56,10 @@ public class Solution {
                 d++;
             }
             else{
-                if(depth == d){             //Swap nodes
+                if(d%depth == 0){             //Swap nodes
                     Node temp = curr.left;
                     curr.left = curr.right;
                     curr.right = temp;
-                    return;
                 }
                 if(curr.left != null)
                     q.add(curr.left);
@@ -76,8 +73,7 @@ public class Solution {
         }
     }
 
-    static int row = 0;
-    static int col = 0;
+
     static void traverseInorder(int arr[][], Node node){
         if(node != null){
             traverseInorder(arr, node.left);
@@ -115,41 +111,26 @@ public class Solution {
     }
 
     static Node createBinaryTree(int [][] indexes){
-        System.out.println("Create Binary Tree function");
         Queue<Node> q = new LinkedList<Node>();
         Node head = new Node(1);        //First element will be 1
         Node curr = head;
         int n = indexes.length;
-        System.out.println(n);
-        System.out.println(curr+" "+ curr.data + " " + curr.left);
         int i;
         for(i = 0; i < n; i++){
-            System.out.print("\n " + curr.data  +" "+ curr + " - " + indexes[i][0] + " " + indexes[i][1]);
             if(indexes[i][0] != -1){
                 curr.left = new Node(indexes[i][0]);
-                System.out.println(curr.left);
                 q.add(curr.left);
             }else{
-                System.out.print(" Left node -1 ");
                 curr.left = null;
             }
             if(indexes[i][1] != -1){
                 curr.right = new Node(indexes[i][1]);
                 q.add(curr.right);
             }else{
-                System.out.print(" right node -1 ");
                 curr.right = null;
-            }
-            System.out.print(" Data " + curr.data + " ");
-            if(curr.left != null){
-                System.out.print(" Left node" + curr.left.data +" "+ curr.left);
-            }
-            if(curr.right != null){
-                System.out.print(" Right node" + curr.right.data +" "+ curr.right);
             }
             curr = q.poll();
         }
-        System.out.println();
         return head;
     }
 
