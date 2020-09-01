@@ -30,19 +30,6 @@ public class Solution {
             row++;
             col = 0;
         }
-
-
-        // System.out.println(head.data);//1
-        // System.out.println(head.left.data);//2
-        // System.out.println(head.right.data);//3
-        // System.out.println(head.left.right.data);//4
-        // System.out.println(head.right.left.data);//5
-        // System.out.println(head.left.right.left.data);//6
-        // System.out.println(head.right.left.left.data);//7
-        // System.out.println(head.left.right.left.right.data);//9
-        // System.out.println(head.right.left.right.data);//8
-        // System.out.println(head.right.left.right.left.data);//10
-        // System.out.println(head.right.left.right.right.data);//11
        
         return result;
     }
@@ -85,33 +72,6 @@ public class Solution {
         }
     }
 
-    static void printLevelWise(Node root)
-    {
-        Queue<Node> q = new LinkedList<Node>();
-        Node node = null;
-        q.add(root);
-        q.add(node);
-        Node curr = q.poll();
-        while(q.size() != 0)
-        {
-            if(curr == null);   //do nothing
-            else
-            {
-                if(curr.left != null)
-                    q.add(curr.left);           //add its child to queue
-                if(curr.right != null)
-                    q.add(curr.right);
-                
-                if(q.peek() == null){       //if next is null print \n
-                    System.out.println(curr.data);
-                    q.add(null);
-                }      	
-                else
-                    System.out.print(curr.data + " ");      
-            }      
-            curr = q.poll();
-        }
-    }
 
     static Node createBinaryTree(int [][] indexes){
         Queue<Node> q = new LinkedList<Node>();
