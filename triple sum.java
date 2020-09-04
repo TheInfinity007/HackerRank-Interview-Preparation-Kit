@@ -1,3 +1,6 @@
+// problem link
+// 
+
 import java.io.*;
 import java.math.*;
 import java.security.*;
@@ -10,58 +13,88 @@ public class Solution {
 
     // Complete the triplets function below.
     static long triplets(int[] a, int[] b, int[] c) {
-        Arrays.sort(a);
-        Arrays.sort(b);
-        Arrays.sort(c);
+
+        // Remove duplicates from array and sort
+        HashMap<Integer, Integer> map = new HashMap<Integer, Integer>();
+        for(int x: a)
+            map.put(x, null);
+        Integer a1[] = map.keySet().toArray(new Integer[0]);
+        map.clear();
+        for(int x: b)
+            map.put(x, null);
+        Integer b1[] = map.keySet().toArray(new Integer[0]);
+        map.clear();
+        for(int x: b)
+            map.put(x, null);
+        Integer c1[] = map.keySet().toArray(new Integer[0]);
+
+        Arrays.sort(a1);
+        Arrays.sort(b1);
+        Arrays.sort(c1);
+
         int i, mid, left, right, index1, index2, j;
         long total = 0, num1, num2, count;
-        for(i = 0; i < 1; i++){
-            num1 = a[i];
-            index1 = -1;
+        for(i = 0; i < a1.length; i++){
+            num1 = a1[i];
             left = 0;
-            right = b.length-1;
+            right = b1.length-1;
             System.out.print("\ni = " + i + " num1 = " + num1);
-            // System.out.println(" left=" + left + " right = " + right);
-            while(left < right){            //lower bound of num1
-                mid = (left+right)/2;
-                if(b[mid] < num1){
-                    index1 = mid+1;
-                    left = mid+1;
-                }
-                else{
-                    index1 = mid;
-                    right = mid;
-                }
-            }
+            index1 = getLowerBound(b1, num1);
+            if(index1 < 0) continue;
+            
             System.out.println(" index1 = " + index1);
-            for(j = index1; j < b.length; j++){
+            for(j = index1; j < b1.length; j++){
                 index2 = -1;
-                num2 = b[j];
+                num2 = b1[j];
                 left = 0;
-                right = c.length;
+                right = c1.length;
                 System.out.print("  j = " + j+ " num2 = " + num2);
-                while(left < right){
-                    mid = (left + right)/2;
-                    if(c[mid] > num2){
-                        index2 = mid-1;
-                        right = mid-1;
-                    }
-                    else{
-                        index2 = mid;
-                        left = mid+1;
-                    }
-                }
-                index2++;
-                System.out.println(" index2 = " + index2);
-                total = total + (index1 * index2);
+                index2 = getUpperBound(c1, num2);
+                if(index2 == -1) continue;
+                System.out.println( " index1 = " + index1 + " " + (b1.length-index1) + " index2 = " + index2);
+                total = total + (index2+1);
                 System.out.println(" Total = " + total);
             }
         }
         return total;
     }
+    public static int getLowerBound(Integer arr[], long key){
+        int left = 0, right = arr.length, mid, res = -1;
+        while(left < right){
+            mid = (left+right)/2;
+            if(arr[mid] < key){
+                left = mid+1;
+                res = mid+1;
+            }
+            else{
+                res = mid;
+                right = mid;
+            }
+        }
+        if(res >= arr.length)
+            return -1;
+        return res;
+    }
+
+    public static int getUpperBound(Integer arr[], long key){
+        int left = 0, right = arr.length, mid, res = -1;
+        while(left < right){        //Similar to upper bound but not exact
+            mid = (left + right)/2;
+            if(arr[mid] > key){
+                right = mid;
+            }
+            else{
+                res = mid;
+                left = mid+1;
+            }
+        }
+        return res;
+    }
 
     public static String input = "3 2 3\n1 3 5\n2 3\n1 2 3";
-    private static final Scanner scanner = new Scanner(input);
+    public static String input1 = "3 3 3\n1 4 5\n2 3 3\n1 2 3";
+
+    private static final Scanner scanner = new Scanner(input1);
 
     public static void main(String[] args) throws IOException {
         // BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(System.getenv("OUTPUT_PATH")));
