@@ -1,5 +1,5 @@
 // problem link
-// 
+// https://www.hackerrank.com/challenges/triple-sum/problem?h_l=interview&playlist_slugs%5B%5D=interview-preparation-kit&playlist_slugs%5B%5D=search
 
 import java.io.*;
 import java.math.*;
@@ -24,7 +24,7 @@ public class Solution {
             map.put(x, null);
         Integer b1[] = map.keySet().toArray(new Integer[0]);
         map.clear();
-        for(int x: b)
+        for(int x: c)
             map.put(x, null);
         Integer c1[] = map.keySet().toArray(new Integer[0]);
 
@@ -32,28 +32,19 @@ public class Solution {
         Arrays.sort(b1);
         Arrays.sort(c1);
 
+
+        Integer arr[] = {1,3,3,3,4,6};
+        System.out.println(getUpperBound(arr, 8));
+
         int i, mid, left, right, index1, index2, j;
         long total = 0, num1, num2, count;
-        for(i = 0; i < a1.length; i++){
-            num1 = a1[i];
-            left = 0;
-            right = b1.length-1;
-            System.out.print("\ni = " + i + " num1 = " + num1);
-            index1 = getLowerBound(b1, num1);
-            if(index1 < 0) continue;
-            
-            System.out.println(" index1 = " + index1);
-            for(j = index1; j < b1.length; j++){
-                index2 = -1;
-                num2 = b1[j];
-                left = 0;
-                right = c1.length;
-                System.out.print("  j = " + j+ " num2 = " + num2);
-                index2 = getUpperBound(c1, num2);
-                if(index2 == -1) continue;
-                System.out.println( " index1 = " + index1 + " " + (b1.length-index1) + " index2 = " + index2);
-                total = total + (index2+1);
-                System.out.println(" Total = " + total);
+        total = 0;
+        for(i = 0; i < b1.length; i++){
+            num1 = b1[i];
+            index1 = getUpperBound(a1, num1);
+            index2 = getUpperBound(c1, num1);
+            if(index1 > -1 && index2 > -1){
+                total = total + ((long)(++index1) * (long)(++index2));
             }
         }
         return total;
@@ -93,6 +84,7 @@ public class Solution {
 
     public static String input = "3 2 3\n1 3 5\n2 3\n1 2 3";
     public static String input1 = "3 3 3\n1 4 5\n2 3 3\n1 2 3";
+    public static String input2 = "4 3 4\n1 3 5 7\n5 7 9\n7 9 11 13";
 
     private static final Scanner scanner = new Scanner(input1);
 
