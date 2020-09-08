@@ -24,28 +24,17 @@ public class Solution {
             System.out.print(temp + " ");
         }
         System.out.println();
-
-
-
+        
         mod = 0;
+        maxStill = -1;
+        Node head = null;
         for(i = 0; i < a.length; i++){
-            // if there no greater element previously then do not run the loop
-            if(maxStill > prefix[i] && i > 0){
-                justMax = prefix[i-1];
-                //we have to find the smallest number which is greater than prefix[i] between the index 0 to i-1
-                for(j = i-1; j >= 0; j--){
-                    if(prefix[j] < justMax && prefix[j] > prefix[i]){
-                        justMax = prefix[i];
-                    }
-                    if((justMax-prefix[i]) == 1) break;
-                    // mod = max(mod, (prefix[i]-prefix[j] + m)%m);
-                }
-                mod = max(mod, (prefix[i]-justMax + m )%m);
-            }
+            maxStill = getPreviousMax(head, prefix[i]);
+            if(maxStill > prefix[i])
+                mod = max(mod, (prefix[i]-maxStill+m)%m);
             mod = max(mod, prefix[i]);
-            if(mod > maxStill){
-                maxStill = mod;
-            }
+            head = addBinaryNode(head, prefix[i]);
+            System.out.print(maxStill + " " + mod + ", ");
         }
 
 
@@ -54,24 +43,38 @@ public class Solution {
 
     }
 
-    public static long search(Node node, long key){
-        if(node != null){
-            if(node.data < key){
-                if(node.right == null) return -1;
-                
-                return search(node.right, key);
-            }
-            if(node.data > key){
-                if(node.left == null) return node.data;
-                return search(node.left, key);
-            }
-            if(node.data == key){
-                if(node.right == null) return -1;
-                return search(node.right, key);
+    public static Node addBinaryNode(Node head, long key){
+        Node node = new Node(key);
+        if(head == null){
+            return node;
+        }
+        Node curr = head;
+        while(curr != null){
+            if(curr.data == key) return head;   //key already exist
+
+            if(curr.data > key){
+                if(curr.left == null){
+                    curr.left = node;
+                    break;
+                }
+                curr = curr.left;
+            }else{
+                if(curr.right == null){
+                    curr.right = node;
+                    break;
+                }
+                curr = curr.right;
             }
         }
-        return -1;
+        return head;
     }
+
+    public static long getPreviousMax(Node head, long key){
+        Node res = getUpperBound(head, key);
+        if(res == null) return -1;
+        return res.data;
+    }
+
     public static Node getUpperBound(Node node, long key){
         if(node != null){
             if(node.data < key){
@@ -83,9 +86,9 @@ public class Solution {
                 return null;
             }
             if(node.data > key){
-                if(getUpperBound(node.left, key) != null){
-                    return getUpperBound(node.left, key);
-                }
+                if(node.left == null) return node;
+                Node res = getUpperBound(node.left, key);
+                if(res != null) return res;
                 return node;
             }
             if(node.data == key){
@@ -142,9 +145,8 @@ public class Solution {
 
 
 class Node{
-    long data;
-    Node right, left;
-`   left = right = null;
+    long data = -1;
+    Node right = null, left = null;
     Node(){};
     Node(long data){
         this.data = data;
