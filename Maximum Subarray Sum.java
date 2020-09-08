@@ -13,8 +13,92 @@ public class Solution {
 
     // Complete the maximumSum function below.
     static long maximumSum(long[] a, long m) {
-        return m;
+        int i, j;
+        long mod = 0, maxStill = -999, justMax = -1;
+        long prefix[] = new long[a.length];
+        for(i = 0; i < a.length; i++){
+            mod = (a[i]%m + mod)%m;
+            prefix[i] = mod;
+        }
+        for(long temp : prefix){
+            System.out.print(temp + " ");
+        }
+        System.out.println();
 
+
+
+        mod = 0;
+        for(i = 0; i < a.length; i++){
+            // if there no greater element previously then do not run the loop
+            if(maxStill > prefix[i] && i > 0){
+                justMax = prefix[i-1];
+                //we have to find the smallest number which is greater than prefix[i] between the index 0 to i-1
+                for(j = i-1; j >= 0; j--){
+                    if(prefix[j] < justMax && prefix[j] > prefix[i]){
+                        justMax = prefix[i];
+                    }
+                    if((justMax-prefix[i]) == 1) break;
+                    // mod = max(mod, (prefix[i]-prefix[j] + m)%m);
+                }
+                mod = max(mod, (prefix[i]-justMax + m )%m);
+            }
+            mod = max(mod, prefix[i]);
+            if(mod > maxStill){
+                maxStill = mod;
+            }
+        }
+
+
+        System.out.println();
+        return mod;
+
+    }
+
+    public static long search(Node node, long key){
+        if(node != null){
+            if(node.data < key){
+                if(node.right == null) return -1;
+                
+                return search(node.right, key);
+            }
+            if(node.data > key){
+                if(node.left == null) return node.data;
+                return search(node.left, key);
+            }
+            if(node.data == key){
+                if(node.right == null) return -1;
+                return search(node.right, key);
+            }
+        }
+        return -1;
+    }
+    public static Node getUpperBound(Node node, long key){
+        if(node != null){
+            if(node.data < key){
+                if(node.right == null) return null;
+                Node res = getUpperBound(node.right, key);
+                if(res != null){
+                    return res;
+                }
+                return null;
+            }
+            if(node.data > key){
+                if(getUpperBound(node.left, key) != null){
+                    return getUpperBound(node.left, key);
+                }
+                return node;
+            }
+            if(node.data == key){
+                if(node.right == null) return null;
+                return getUpperBound(node.right, key);
+            }
+        }
+        return null;
+    }
+
+    public static long max(long a, long b){
+        if(a > b) return a;
+        return b;
     }
 
     public static String input = "1\n5 7\n3 3 9 9 5";
@@ -53,5 +137,16 @@ public class Solution {
         // bufferedWriter.close();
 
         scanner.close();
+    }
+}
+
+
+class Node{
+    long data;
+    Node right, left;
+`   left = right = null;
+    Node(){};
+    Node(long data){
+        this.data = data;
     }
 }
