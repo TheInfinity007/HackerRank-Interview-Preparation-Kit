@@ -13,82 +13,50 @@ public class Solution {
 
     // Complete the minimumPasses function below.
     static long minimumPasses(long m, long w, long p, long n) {
-        long days, candy, answer, daysNeeded;
+        long days, candy, answer, daysNeeded, diff, available, purchase, rest, remainingCandy, remainingDays;
         days = 0;
         candy = 0;
         answer = (long)Math.ceil((double)n/(m*w));
 
-        
-        
+        while(days < answer){
+            if(p > candy){  //More candy required to buy m or w
+                daysNeeded = (long)Math.ceil((double)(p-candy)/(m*w));   //min days required to buy atleast one item
+                //No of candies after daysneeded days
+                candy += daysNeeded*m*w;
+                days += daysNeeded;
+            }
 
+            diff = Math.abs(m-w);
+            available = candy/p;    //max no of items we can buy
+            purchase = Math.min(diff, available);   
 
+            // Equalling the m and w by purchasing that item which has less number
+            if(m < w){
+                m += purchase;
+            }else{
+                w += purchase;
+            }
 
-        // long count = 0, bal = 0, passes = 0, min = n;
-        // while(count < n){
-        //     passes++;
-        //     count = ((m*w) + bal);
-        //     System.out.println("Count = " + count +" "+ m +" "+ w);
-        //     if(count >= n) break;
-        //     long temp = (long)Math.ceil((double)(n-count)/(m*w));
-        //     System.out.println("    "+temp);
-        //     if(passes + temp < min){
-        //         min = passes+temp;
-        //     }
-        //     bal = count%p;
-        //     count = count/p;
-        //     System.out.println("    p = " + count +" "+ bal + " " + temp + " " + min);
-        //     long diff = Math.abs(m-w);
-        //     System.out.println(diff);
-        //     if(diff <= 1){
-        //         if(diff == 0){
-        //             m += count/2;
-        //             w += count/2;  
-        //             count = count%2;
-        //             m += count;
-        //         }else{
-        //             m += count/2;
-        //             w += count/2;
-        //             count = count%2;
-        //             if(m > w){
-        //                 w += count;
-        //             }else{
-        //                 m += count;
-        //             }
-        //         }
-        //         System.out.println("    m " + m + " w "+ w + " count " + count);
-        //     }else if(m > w){
-        //         // Make both equal
-        //         diff = m-w;
-        //         if(diff >= count){
-        //             w += count;
-        //         }else{
-        //             // Make both equal
-        //             w += (count-diff);
-        //             count -= diff;
-        //             w += count/2;
-        //             m += count/2;
-        //             count = count%2;
-        //             m += count;
-        //         }
-        //     }else{
-        //         //w > m
-        //         diff = w-m;
-        //         if(diff >= count){
-        //             m += count;
-        //         }else{
-        //             m += (count-diff);
-        //             count -= diff;
-        //             w += count/2;
-        //             m += count/2;
-        //             count = count%2;
-        //             m += count;
-        //         }
-        //     }
-        //     System.out.println("    m " + m + " w "+ w);            
-        // }
-        // System.out.println(min + " " + passes);
-        // System.out.println(Math.ceil((double)7/6));
-        // if(min < passes) return min;
+            // distributing the remaining no of items
+            rest = available-purchase;
+            m += rest/2;
+            w += rest-rest/2;
+
+            // candies remaining after buying the items
+            candy -= (available*p);
+
+            // new count of candies
+            candy += (m*w);
+            days++;
+
+            // if we have more candy than required then the remaining days will be 0;
+            remainingCandy = Math.max(n-candy, 0);
+            remainingDays = (long)Math.ceil((double)remainingCandy/(m*w));
+
+            answer = Math.min(answer, days+remainingDays);
+        }
+
+      
         return answer;
 
     }
