@@ -46,9 +46,8 @@ def minimumPasses(m, w, p, n):
     return answer
 
 if __name__ == '__main__':
-    fptr = open(os.environ['OUTPUT_PATH'], 'w')
-
-    mwpn = input().split()
+    # fptr = open(os.environ['OUTPUT_PATH'], 'w')
+    mwpn = input("Enter four space separated positive integers\n").split()
 
     m = int(mwpn[0])
 
@@ -59,7 +58,7 @@ if __name__ == '__main__':
     n = int(mwpn[3])
 
     result = minimumPasses(m, w, p, n)
+    print(result)
+    # fptr.write(str(result) + '\n')
 
-    fptr.write(str(result) + '\n')
-
-    fptr.close()
+    # fptr.close()
